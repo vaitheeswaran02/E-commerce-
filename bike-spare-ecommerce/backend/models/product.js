@@ -4,12 +4,14 @@ const mongoose = require("mongoose");
 const productSchema = new mongoose.Schema(
   {
     name: {
+      
       type: String,
       required: [true, "Product name is required"],
       trim: true,
     },
 
     slug: {
+      
       type: String,
       unique: true,
       lowercase: true,
@@ -28,6 +30,7 @@ const productSchema = new mongoose.Schema(
     },
 
     category: {
+      
       type: String,
       required: [true, "Category is required"],
       trim: true,
@@ -36,6 +39,7 @@ const productSchema = new mongoose.Schema(
     compatibleBikes: [String],
 
     price: {
+      
       type: Number,
       required: true,
       min: 0,
@@ -47,6 +51,7 @@ const productSchema = new mongoose.Schema(
     },
 
     stock: {
+      
       type: Number,
       required: true,
       default: 0,

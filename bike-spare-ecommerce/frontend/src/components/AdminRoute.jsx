@@ -11,9 +11,11 @@ const AdminRoute = () => {
 
   if (!isAdmin) {
     return <Navigate to="/" replace />;
+    
   }
 
   return <Outlet />;
+  
 };
 
 export default AdminRoute;

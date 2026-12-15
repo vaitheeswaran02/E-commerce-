@@ -5,6 +5,7 @@ const Home = () => {
       <h1>Bike Spare Parts</h1>
       <p>Welcome to our online bike spare parts store.</p>
     </div>
+    
   );
 };
 

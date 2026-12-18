@@ -3,6 +3,7 @@ import { Package, Pencil, Plus } from "lucide-react";
 export function PageTitle({ title, children }) {
   const { edit } = useOutletContext();
   return (
+    
     <div className="admin-row admin-title">
       <div>
         <h1>{title}</h1>
@@ -13,6 +14,7 @@ export function PageTitle({ title, children }) {
         Add product
       </button>
     </div>
+    
   );
 }
 export function PartsTable({ rows }) {
@@ -69,6 +71,7 @@ export function PartsTable({ rows }) {
                 </button>
               </td>
             </tr>
+      
           ))}
         </tbody>
       </table>

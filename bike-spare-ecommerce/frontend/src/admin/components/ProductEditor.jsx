@@ -13,11 +13,13 @@ export default function ProductEditor({ part, tree, close, saved }) {
   const [error, setError] = useState("");
   const [remove, setRemove] = useState(false);
   useEffect(() => {
+    
     const el = dialog.current;
     el.showModal();
     return () => el.close();
   }, []);
   async function submit(e) {
+    
     e.preventDefault();
     const values = Object.fromEntries(new FormData(e.currentTarget));
     setBusy(true);
@@ -43,6 +45,7 @@ export default function ProductEditor({ part, tree, close, saved }) {
         : await api.post("/products", body);
       saved(data.product);
     } catch (err) {
+      
       setError(
         err.response?.data?.message ||
           "Could not save changes. Please try again.",

@@ -15,6 +15,7 @@ export default function AdminSidebar() {
   const { logout } = useAuth();
   const navigate = useNavigate();
   return (
+    
     <aside className="admin-sidebar">
       <div className="admin-wordmark">
         <Wordmark />
@@ -34,6 +35,7 @@ export default function AdminSidebar() {
           </NavLink>
         ))}
       </nav>
+      
       <button
         onClick={() => {
           logout();

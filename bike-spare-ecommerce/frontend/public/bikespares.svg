@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BikeSpares">
+  <rect width="64" height="64" rx="14" fill="#050505"/>
+  <g transform="translate(6 0) skewX(-10)">
+    <path fill="white" fill-rule="evenodd" d="M6 14h15q10 0 10 10 0 5-5 8 5 2 5 8 0 10-11 10H6zm8 7v7h6q3 0 3-4 0-3-3-3zm0 14v8h6q3 0 3-4t-3-4z"/>
+    <path fill="#e85a00" d="M58 14v8H45q-3 0-3 3t3 3h3q10 0 10 11t-11 11H34v-8h13q3 0 3-3t-3-3h-3q-10 0-10-11t11-11z"/>
+  </g>
+</svg>

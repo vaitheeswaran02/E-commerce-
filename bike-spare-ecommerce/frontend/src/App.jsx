@@ -1,4 +1,9 @@
-
+﻿import AdminDeveloper from "./admin/pages/AdminDeveloper";
+import AdminOrders from "./admin/pages/AdminOrders";
+import AdminProducts from "./admin/pages/AdminProducts";
+import AdminCategories from "./admin/pages/AdminCategories";
+import { guides } from "./pages/guides";
+import StoreInfo from "./pages/StoreInfo";
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -14,19 +19,21 @@ function App() {
       {/* Customer routes */}
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Login register />} />
 
-      {/* Protected admin routes */}
+      {Object.keys(guides).map((id) => (
+        <Route key={id} path={"/" + id} element={<StoreInfo id={id} />} />
+      ))}
       <Route element={<AdminRoute />}>
         <Route path="/admin" element={<AdminLayout />}>
-          <Route
-            index
-            element={<Navigate to="dashboard" replace />}
-          />
+          <Route index element={<Navigate to="dashboard" replace />} />
 
-          <Route
-            path="dashboard"
-            element={<AdminDashboard />}
-          />
+          <Route path="dashboard" element={<AdminDashboard />} />
+          <Route path="products" element={<AdminProducts />} />
+          <Route path="inventory" element={<AdminProducts inventory />} />
+          <Route path="developer" element={<AdminDeveloper />} />
+          <Route path="orders" element={<AdminOrders />} />
+          <Route path="categories" element={<AdminCategories />} />
         </Route>
       </Route>
 

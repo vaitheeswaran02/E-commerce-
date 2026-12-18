@@ -1,95 +1,74 @@
-
+import Wordmark from "../components/Wordmark";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
+import { useAuth } from "../context/AuthContext";
 
-const Login = () => {
+export default function Login({ register = false }) {
   const navigate = useNavigate();
   const { login } = useAuth();
-
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
-
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleSubmit = async (e) => {
+  const [busy, setBusy] = useState(false);
+  async function submit(e) {
     e.preventDefault();
+    setBusy(true);
     setError("");
-    setLoading(true);
-
     try {
-      const response = await api.post(
-        "/auth/login",
-        formData
+      const { data } = await api.post(
+        register ? "/auth/register" : "/auth/login",
+        Object.fromEntries(new FormData(e.currentTarget)),
       );
-
-      const { token } = response.data;
-
-      login(token);
-
-      // Redirect based on the decoded JWT role
-      const decoded = JSON.parse(
-        atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
-      );
-
-      if (decoded.role === "admin") {
-        navigate("/admin/dashboard");
-      } else {
-        navigate("/");
-      }
+      login(data.token);
+      navigate(data.user.role === "admin" ? "/admin" : "/", { replace: true });
     } catch (err) {
       setError(
-        err.response?.data?.message || "Login failed. Please try again."
+        err.response?.data?.message || "Unable to connect. Please try again.",
       );
     } finally {
-      setLoading(false);
+      setBusy(false);
     }
-  };
-
+  }
   return (
-    <div className="login-container">
-      <h2>Welcome Back</h2>
-      <p>Login to your account</p>
-
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          name="email"
-          placeholder="Email Address"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
-
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
-
-        {error && <p className="error-message">{error}</p>}
-
-        <button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
+    <main className="auth shop">
+      <form key={String(register)} onSubmit={submit}>
+        <Link className="logo" to="/">
+          <Wordmark />
+        </Link>
+        <h1>{register ? "Create account" : "Welcome back"}</h1>
+        {register && (
+          <label>
+            Full name
+            <input name="name" autoComplete="name" required />
+          </label>
+        )}
+        <label>
+          Email
+          <input type="email" name="email" autoComplete="email" required />
+        </label>
+        <label>
+          Password
+          <input
+            type="password"
+            name="password"
+            minLength={register ? 8 : undefined}
+            autoComplete={register ? "new-password" : "current-password"}
+            required
+          />
+        </label>
+        {register && <small>Use at least 8 characters.</small>}
+        {error && <p role="alert">{error}</p>}
+        <button className="cta" disabled={busy}>
+          {busy ? "Please wait…" : register ? "Create account" : "Sign in"}
         </button>
+        <Link
+          onClick={() => setError("")}
+          to={register ? "/login" : "/register"}
+        >
+          {register
+            ? "Already registered? Sign in"
+            : "New here? Create an account"}
+        </Link>
       </form>
-    </div>
+    </main>
   );
-};
-
-export default Login;
-
+}

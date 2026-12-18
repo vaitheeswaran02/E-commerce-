@@ -1,5 +1,4 @@
-
-const mongoose = require("mongoose");
+﻿const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema(
   {
@@ -32,13 +31,14 @@ const userSchema = new mongoose.Schema(
       default: "customer",
     },
 
+    lastLoginAt: Date,
     isActive: {
       
       type: Boolean,
       default: true,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 module.exports = mongoose.model("User", userSchema);

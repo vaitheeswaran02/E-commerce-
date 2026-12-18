@@ -1,21 +1,24 @@
-
-import { Bell, UserCircle } from "lucide-react";
-
-const AdminNavbar = () => {
+﻿import { Link } from "react-router-dom";
+import { ArrowUpRight, CircleUserRound, RefreshCw } from "lucide-react";
+export default function AdminNavbar({ refresh, loading }) {
   return (
     <header className="admin-navbar">
-      <div>
-        <h3>Admin Panel</h3>
-        <p>Manage your bike spare parts store</p>
-      </div>
-
-      <div className="navbar-profile">
-        <Bell size={20} />
-        <UserCircle size={30} />
-        <span>Administrator</span>
-      </div>
+      <strong>Store management</strong>
+      <Link to="/">
+        View store <ArrowUpRight size={16} />
+      </Link>
+      <button
+        aria-label="Refresh inventory"
+        title="Refresh inventory"
+        disabled={loading}
+        onClick={refresh}
+      >
+        <RefreshCw size={17} />
+      </button>
+      <span>
+        <CircleUserRound size={23} />
+        Administrator
+      </span>
     </header>
   );
-};
-
-export default AdminNavbar;
+}

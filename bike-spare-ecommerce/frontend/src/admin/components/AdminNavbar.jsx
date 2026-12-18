@@ -2,6 +2,7 @@
 import { ArrowUpRight, CircleUserRound, RefreshCw } from "lucide-react";
 export default function AdminNavbar({ refresh, loading }) {
   return (
+    
     <header className="admin-navbar">
       <strong>Store management</strong>
       <Link to="/">
@@ -20,5 +21,6 @@ export default function AdminNavbar({ refresh, loading }) {
         Administrator
       </span>
     </header>
+    
   );
 }
